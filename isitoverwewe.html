@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IS IT OVER FOR YOU?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23f5f0e8'/><text x='16' y='23' font-family='serif' font-weight='900' font-size='22' text-anchor='middle' fill='%23d63b3b'>?</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:ital,wght@0,400;0,700;1,400&family=VT323&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f5f0e8;
+  --paper: #fffdf7;
+  --ink: #1a1a1a;
+  --muted: #888;
+  --border: #d0c8b8;
+  --red: #d63b3b;
+  --amber: #c97d10;
+  --green: #2a9a5a;
+  --red-bg: #fdf0f0;
+  --amber-bg: #fdf6e8;
+  --green-bg: #edfaf3;
+}
+
+html { background: var(--bg); color: var(--ink); font-family: 'Comic Neue', cursive; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 0 60px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 15% 15%, #e8d5c4 0%, transparent 38%),
+    radial-gradient(circle at 85% 85%, #d4e8d5 0%, transparent 38%),
+    radial-gradient(circle at 70% 5%, #e8dfd4 0%, transparent 28%),
+    #f5f0e8;
+  background-attachment: fixed;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, #c0b8a8 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── HERO ─── */
+.hero {
+  width: 100%;
+  max-width: 660px;
+  padding: 50px 24px 0;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-sticker {
+  display: inline-block;
+  background: #ffec3d;
+  color: #1a1a1a;
+  font-family: 'Comic Neue', cursive;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 5px 16px;
+  transform: rotate(-1.5deg);
+  margin-bottom: 20px;
+  border: 2px solid #1a1a1a;
+  box-shadow: 3px 3px 0 #1a1a1a;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(66px, 17vw, 124px);
+  line-height: 0.86;
+  color: var(--ink);
+  letter-spacing: 1px;
+  display: block;
+  text-align: center;
+}
+
+.title-over {
+  color: var(--red);
+  position: relative;
+  display: inline-block;
+}
+
+.title-over::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: -4px; right: -4px;
+  height: 6px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='8'%3E%3Cpath d='M0 4 Q10 1 20 4 Q30 7 40 4 Q50 1 60 4 Q70 7 80 4 Q90 1 100 4 Q110 7 120 4 Q130 1 140 4 Q150 7 160 4 Q170 1 180 4 Q190 7 200 4' stroke='%23d63b3b' stroke-width='2.5' fill='none'/%3E%3C/svg%3E") repeat-x center;
+}
+
+.hero-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 20px;
+  font-style: italic;
+}
+
+.hero-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  margin-bottom: 28px;
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  padding: 5px 14px;
+  border-radius: 20px;
+  box-shadow: 2px 2px 0 var(--border);
+}
+
+.live-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--red);
+  flex-shrink: 0;
+}
+
+/* ─── QUIZ ─── */
+.quiz-shell {
+  width: 100%;
+  max-width: 580px;
+  padding: 0 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.progress-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 9px;
+  background: #e0d8cc;
+  border-radius: 2px;
+  overflow: hidden;
+  border: 1.5px solid #c0b8a8;
+}
+
+.progress-fill {
+  height: 100%;
+  background: repeating-linear-gradient(45deg, var(--ink) 0px, var(--ink) 4px, #555 4px, #555 8px);
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
+.progress-text {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: var(--muted);
+  white-space: nowrap;
+  min-width: 40px;
+  text-align: right;
+}
+
+.step { display: none; }
+.step.active { display: block; animation: popIn 0.28s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.step-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 5px 5px 0 var(--ink);
+  padding: 28px 24px 24px;
+}
+
+.step-num {
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.question {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(32px, 7vw, 50px);
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 22px;
+}
+
+.options { display: flex; flex-direction: column; gap: 9px; }
+
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 16px;
+  border: 2px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Comic Neue', cursive;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.opt:hover {
+  background: #ffec3d;
+  transform: translate(-1px,-1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.opt:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.opt.selected { background: var(--ink); color: #ffec3d; }
+
+.opt-label { display: block; }
+.opt-tag { display: block; font-size: 11px; font-weight: 400; font-style: italic; opacity: 0.55; margin-top: 2px; }
+.opt-pts { font-family: 'VT323', monospace; font-size: 17px; opacity: 0.45; white-space: nowrap; margin-left: 10px; }
+.opt.selected .opt-pts { opacity: 0.65; color: #ffec3d; }
+
+/* ─── RESULT ─── */
+.result-screen { display: none; width: 100%; max-width: 580px; padding: 0 20px; position: relative; z-index: 1; }
+.result-screen.active { display: block; animation: popIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both; }
+
+.verdict-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 40px 28px 32px;
+  text-align: center;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.tape {
+  position: absolute;
+  top: -9px;
+  width: 64px; height: 22px;
+  background: rgba(255,236,61,0.72);
+  border: 1px solid rgba(0,0,0,0.12);
+}
+.tape-l { left: 28px; transform: rotate(-1.5deg); }
+.tape-r { right: 28px; transform: rotate(2deg); }
+
+.v-score-badge {
+  display: inline-block;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  letter-spacing: 2px;
+  padding: 3px 14px;
+  border: 2px solid;
+  margin-bottom: 14px;
+}
+.v-score-badge.red   { background: var(--red-bg);   color: var(--red);   border-color: var(--red);   }
+.v-score-badge.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+.v-score-badge.green { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+
+.v-main {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(54px, 13vw, 96px);
+  line-height: 0.88;
+  margin-bottom: 18px;
+  display: inline-block;
+}
+.v-main.red   { color: var(--red);   text-shadow: 3px 3px 0 rgba(214,59,59,0.12); }
+.v-main.amber { color: var(--amber); text-shadow: 3px 3px 0 rgba(201,125,16,0.12); }
+.v-main.green { color: var(--green); text-shadow: 3px 3px 0 rgba(42,154,90,0.12); }
+
+.v-quote {
+  font-size: 14px;
+  color: #777;
+  font-style: italic;
+  line-height: 1.65;
+  max-width: 380px;
+  margin: 0 auto;
+}
+.v-quote::before { content: '\201C'; font-size: 22px; line-height: 0; vertical-align: -6px; color: #ccc; margin-right: 2px; }
+.v-quote::after  { content: '\201D'; font-size: 22px; line-height: 0; vertical-align: -6px; color: #ccc; margin-left: 2px; }
+
+.doodle { text-align: center; color: var(--border); font-size: 11px; letter-spacing: 2px; margin: 8px 0 12px; position: relative; z-index: 1; }
+
+.breakdown-card {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.breakdown-header {
+  padding: 10px 18px;
+  border-bottom: 2px solid var(--ink);
+  font-family: 'VT323', monospace;
+  font-size: 16px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+.bd-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 18px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 13px;
+}
+.bd-item:last-child { border-bottom: none; }
+.bd-cat { color: var(--muted); font-style: italic; }
+.bd-val { padding: 2px 10px; font-size: 11px; font-weight: 700; border: 1.5px solid; text-transform: uppercase; letter-spacing: 0.5px; }
+.bd-val.bad   { background: var(--red-bg);   color: var(--red);   border-color: var(--red);   }
+.bd-val.ok    { background: var(--amber-bg); color: var(--amber); border-color: var(--amber); }
+.bd-val.good  { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+
+.share-row { display: flex; gap: 10px; margin-bottom: 10px; }
+
+.share-btn {
+  flex: 1;
+  padding: 14px 16px;
+  border: 2px solid var(--ink);
+  background: #ffec3d;
+  color: var(--ink);
+  font-family: 'Comic Neue', cursive;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.share-btn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+.share-btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
+.share-btn.secondary { background: var(--paper); flex: 0.55; }
+
+.restart-btn {
+  width: 100%;
+  padding: 12px;
+  border: 2px dashed var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'Comic Neue', cursive;
+  font-size: 12px;
+  font-style: italic;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.restart-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+.footer {
+  margin-top: 40px;
+  font-family: 'VT323', monospace;
+  font-size: 14px;
+  color: #bbb;
+  letter-spacing: 1.5px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: #ffec3d;
+  font-family: 'Comic Neue', cursive;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 10px 22px;
+  box-shadow: 3px 3px 0 #555;
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 9000;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ─── TICKER ─── */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  background: var(--ink);
+  padding: 13px 0;
+  margin: 28px 0 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.ticker-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: ticker 96s linear infinite;
+}
+
+.ticker-track:hover { animation-play-state: paused; }
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 28px;
+  white-space: nowrap;
+  font-family: 'VT323', monospace;
+  font-size: 21px;
+  color: #ffec3d;
+  letter-spacing: 0.5px;
+  border-right: 1px solid #333;
+}
+
+.ticker-item .t-name { color: #fff; font-weight: normal; }
+.ticker-item .t-verdict { }
+.ticker-item .t-verdict.red-v   { color: #ff6b6b; }
+.ticker-item .t-verdict.amber-v { color: #ffc46b; }
+.ticker-item .t-verdict.green-v { color: #6bffaa; }
+.ticker-item .t-score { color: #888; font-size: 14px; }
+.ticker-sep { color: #444; margin: 0 2px; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-sticker">100% scientific ✓</div>
+  <div class="hero-title">IS IT <span class="title-over">OVER</span><br>FOR YOU?</div>
+  <div class="hero-sub">answer 8 questions. receive the brutal truth.</div>
+  <div class="hero-counter">
+    <div class="live-dot"></div>
+    <span id="checked-count">247,841</span>&nbsp;people assessed today
+  </div>
+</div>
+
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<div class="quiz-shell" id="quiz-shell">
+
+  <div class="progress-wrap">
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div class="progress-text" id="progress-text">0/8</div>
+  </div>
+
+  <div class="step active" data-step="0">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 01</div>
+      <div class="question">Your gender</div>
+      <div class="options">
+        <button class="opt" onclick="pick(0,0,0)"><div><span class="opt-label">Male</span><span class="opt-tag">classic difficulty</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(0,1,0)"><div><span class="opt-label">Female</span><span class="opt-tag">easy mode</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(0,2,5)"><div><span class="opt-label">Other</span><span class="opt-tag">speedrun mode</span></div><span class="opt-pts">+5</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="1">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 02</div>
+      <div class="question">Your age</div>
+      <div class="options">
+        <button class="opt" onclick="pick(1,0,0)"><div><span class="opt-label">Under 22</span><span class="opt-tag">still have time</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(1,1,5)"><div><span class="opt-label">22–27</span><span class="opt-tag">grace period ending</span></div><span class="opt-pts">+5</span></button>
+        <button class="opt" onclick="pick(1,2,15)"><div><span class="opt-label">28–35</span><span class="opt-tag">clock is loud</span></div><span class="opt-pts">+15</span></button>
+        <button class="opt" onclick="pick(1,3,25)"><div><span class="opt-label">35+</span><span class="opt-tag">log off</span></div><span class="opt-pts">+25</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="2">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 03</div>
+      <div class="question">Relationship status</div>
+      <div class="options">
+        <button class="opt" onclick="pick(2,0,0)"><div><span class="opt-label">In a relationship</span><span class="opt-tag">for now</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(2,1,5)"><div><span class="opt-label">Dating around</span><span class="opt-tag">delusional optimist</span></div><span class="opt-pts">+5</span></button>
+        <button class="opt" onclick="pick(2,2,15)"><div><span class="opt-label">Single by choice</span><span class="opt-tag">sure</span></div><span class="opt-pts">+15</span></button>
+        <button class="opt" onclick="pick(2,3,25)"><div><span class="opt-label">Single, involuntarily</span><span class="opt-tag">we know</span></div><span class="opt-pts">+25</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="3">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 04</div>
+      <div class="question">Income situation</div>
+      <div class="options">
+        <button class="opt" onclick="pick(3,0,0)"><div><span class="opt-label">6 figures+</span><span class="opt-tag">money fixes most things</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(3,1,5)"><div><span class="opt-label">Decent and stable</span><span class="opt-tag">civilian behavior</span></div><span class="opt-pts">+5</span></button>
+        <button class="opt" onclick="pick(3,2,15)"><div><span class="opt-label">It varies</span><span class="opt-tag">entrepreneurship moment</span></div><span class="opt-pts">+15</span></button>
+        <button class="opt" onclick="pick(3,3,25)"><div><span class="opt-label">What income</span><span class="opt-tag">critical</span></div><span class="opt-pts">+25</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="4">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 05</div>
+      <div class="question">Physical situation</div>
+      <div class="options">
+        <button class="opt" onclick="pick(4,0,0)"><div><span class="opt-label">Gym regular</span><span class="opt-tag">one green flag</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(4,1,10)"><div><span class="opt-label">I walk sometimes</span><span class="opt-tag">cope</span></div><span class="opt-pts">+10</span></button>
+        <button class="opt" onclick="pick(4,2,20)"><div><span class="opt-label">Sedentary</span><span class="opt-tag">chair arc</span></div><span class="opt-pts">+20</span></button>
+        <button class="opt" onclick="pick(4,3,30)"><div><span class="opt-label">What is movement</span><span class="opt-tag">terminal</span></div><span class="opt-pts">+30</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="5">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 06</div>
+      <div class="question">Living situation</div>
+      <div class="options">
+        <button class="opt" onclick="pick(5,0,0)"><div><span class="opt-label">Own place</span><span class="opt-tag">adult detected</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(5,1,5)"><div><span class="opt-label">Renting alone</span><span class="opt-tag">acceptable</span></div><span class="opt-pts">+5</span></button>
+        <button class="opt" onclick="pick(5,2,15)"><div><span class="opt-label">Roommates</span><span class="opt-tag">building character</span></div><span class="opt-pts">+15</span></button>
+        <button class="opt" onclick="pick(5,3,25)"><div><span class="opt-label">Parents' place</span><span class="opt-tag">comfort zone or cooked</span></div><span class="opt-pts">+25</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="6">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 07</div>
+      <div class="question">Daily screen time</div>
+      <div class="options">
+        <button class="opt" onclick="pick(6,0,0)"><div><span class="opt-label">1–2 hours</span><span class="opt-tag">functional human</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(6,1,5)"><div><span class="opt-label">3–5 hours</span><span class="opt-tag">average</span></div><span class="opt-pts">+5</span></button>
+        <button class="opt" onclick="pick(6,2,15)"><div><span class="opt-label">6+ hours</span><span class="opt-tag">terminally online</span></div><span class="opt-pts">+15</span></button>
+        <button class="opt" onclick="pick(6,3,25)"><div><span class="opt-label">I live here</span><span class="opt-tag">you know who you are</span></div><span class="opt-pts">+25</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" data-step="7">
+    <div class="step-card">
+      <div class="step-num">// QUESTION 08</div>
+      <div class="question">Do you have a 5-year plan</div>
+      <div class="options">
+        <button class="opt" onclick="pick(7,0,0)"><div><span class="opt-label">Yes, detailed</span><span class="opt-tag">probably a leo</span></div><span class="opt-pts">—</span></button>
+        <button class="opt" onclick="pick(7,1,5)"><div><span class="opt-label">Sort of</span><span class="opt-tag">vibes-based strategy</span></div><span class="opt-pts">+5</span></button>
+        <button class="opt" onclick="pick(7,2,15)"><div><span class="opt-label">I'm working on it</span><span class="opt-tag">said 3 years ago</span></div><span class="opt-pts">+15</span></button>
+        <button class="opt" onclick="pick(7,3,30)"><div><span class="opt-label">5-year plan lmao</span><span class="opt-tag">cooked</span></div><span class="opt-pts">+30</span></button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- RESULT -->
+<div class="result-screen" id="result-screen">
+  <div class="verdict-card">
+    <div class="tape tape-l"></div>
+    <div class="tape tape-r"></div>
+    <div class="v-score-badge" id="v-badge"></div>
+    <br>
+    <div class="v-main" id="v-main"></div>
+    <br>
+    <div class="v-quote" id="v-quote"></div>
+  </div>
+
+  <div class="doodle">— — — — — — — — — — — — —</div>
+
+  <div class="breakdown-card">
+    <div class="breakdown-header">// YOUR BREAKDOWN</div>
+    <div id="breakdown"></div>
+  </div>
+
+  <div class="share-row">
+    <button class="share-btn" onclick="shareResult()">share your result ↗</button>
+    <button class="share-btn secondary" onclick="copyResult()">copy text</button>
+  </div>
+  <button class="restart-btn" onclick="restart()">try again (won't help)</button>
+</div>
+
+<div class="footer">isitover.lol — not medical advice — not legal advice — just facts</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const answers = [], scores = [];
+const catLabels = ['gender','age','relationship','income','body','living','online','5yr plan'];
+const optLabels = [
+  ['male','female','other'],
+  ['under 22','22–27','28–35','35+'],
+  ['taken','dating','single (choice)','single (not choice)'],
+  ['6 figures+','stable','variable','no income'],
+  ['gym regular','occasional walk','sedentary','static'],
+  ['own place','renting alone','roommates','parents'],
+  ['1–2h/day','3–5h/day','6+h/day','lives there'],
+  ['detailed plan','sort of','working on it','no plan']
+];
+
+function pick(stepIdx, optIdx, score) {
+  answers[stepIdx] = optIdx;
+  scores[stepIdx] = score;
+  document.querySelectorAll(`.step[data-step="${stepIdx}"] .opt`).forEach((b,i) => b.classList.toggle('selected', i===optIdx));
+  setTimeout(() => {
+    const steps = document.querySelectorAll('.step');
+    if (stepIdx < 7) {
+      steps[stepIdx].classList.remove('active');
+      steps[stepIdx+1].classList.add('active');
+      document.getElementById('progress-fill').style.width = Math.round(((stepIdx+1)/8)*100)+'%';
+      document.getElementById('progress-text').textContent = (stepIdx+1)+'/8';
+      window.scrollTo({top:0,behavior:'smooth'});
+    } else {
+      document.getElementById('progress-fill').style.width = '100%';
+      document.getElementById('progress-text').textContent = '8/8';
+      showResult();
+    }
+  }, 220);
+}
+
+function showResult() {
+  const total = scores.reduce((a,b)=>a+b,0);
+  const pct = Math.round((total/155)*100);
+  document.getElementById('quiz-shell').style.display = 'none';
+  document.getElementById('result-screen').classList.add('active');
+
+  let verdict, cls, badge, quote;
+  if (pct < 20) {
+    verdict='NOT OVER'; cls='green'; badge='L-SCORE: '+pct+'/100 — CLEAN';
+    quote="you are statistically an anomaly. something about this doesn't add up.";
+  } else if (pct < 38) {
+    verdict='SLIGHTLY COOKED'; cls='amber'; badge='L-SCORE: '+pct+'/100 — CONCERNING';
+    quote="you have damage but it's manageable. therapy might help. you won't go.";
+  } else if (pct < 56) {
+    verdict='MEDIUM COOKED'; cls='amber'; badge='L-SCORE: '+pct+'/100 — NOTABLE';
+    quote="you know something's off. you've known for a while. still not fixing it. classic.";
+  } else if (pct < 74) {
+    verdict='VERY COOKED'; cls='red'; badge='L-SCORE: '+pct+'/100 — SIGNIFICANT';
+    quote="multiple things require immediate attention. you will address none of them this week.";
+  } else {
+    verdict='IT IS OVER'; cls='red'; badge='L-SCORE: '+pct+'/100 — CRITICAL';
+    quote="this was not supposed to be a competition. and yet here you are, winning.";
+  }
+
+  const vm = document.getElementById('v-main');
+  vm.textContent = verdict; vm.className='v-main '+cls;
+  const vb = document.getElementById('v-badge');
+  vb.textContent = badge; vb.className='v-score-badge '+cls;
+  document.getElementById('v-quote').textContent = quote;
+
+  document.getElementById('breakdown').innerHTML = answers.map((optIdx,i)=>{
+    const s = scores[i], c = s===0?'good':s<=10?'ok':'bad';
+    return `<div class="bd-item"><span class="bd-cat">${catLabels[i]}</span><span class="bd-val ${c}">${optLabels[i][optIdx]}</span></div>`;
+  }).join('');
+
+  window._verdict = verdict; window._pct = pct;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function shareResult() {
+  const text = `my result on isitover.lol:\n\n"${window._verdict}"\nL-score: ${window._pct}/100\n\nfind out if it's over for you →\nisitover.lol`;
+  if (navigator.share) navigator.share({text, url: window.location.href}).catch(()=>{});
+  else navigator.clipboard.writeText(text).then(()=>showToast('copied!'));
+}
+
+function copyResult() {
+  const lines = answers.map((optIdx,i)=>`${catLabels[i]}: ${optLabels[i][optIdx]}`).join('\n');
+  navigator.clipboard.writeText(`IS IT OVER FOR ME?\n\nVerdict: ${window._verdict}\nL-score: ${window._pct}/100\n\n${lines}\n\nisitover.lol`).then(()=>showToast('copied!'));
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function restart() {
+  answers.length=0; scores.length=0;
+  document.getElementById('quiz-shell').style.display='block';
+  document.getElementById('result-screen').classList.remove('active');
+  document.querySelectorAll('.step').forEach((s,i)=>{
+    s.classList.toggle('active',i===0);
+    s.querySelectorAll('.opt').forEach(b=>b.classList.remove('selected'));
+  });
+  document.getElementById('progress-fill').style.width='0%';
+  document.getElementById('progress-text').textContent='0/8';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+setInterval(()=>{
+  const el = document.getElementById('checked-count');
+  const cur = parseInt(el.textContent.replace(/,/g,''));
+  el.textContent=(cur+Math.floor(Math.random()*3)).toLocaleString();
+}, 3200);
+
+// ─── TICKER ───
+const TICKER_DATA = [
+  { verdict: 'IT IS OVER',     cls: 'red-v',   score: 91, comment: 'moved back in with parents at 31' },
+  { verdict: 'NOT OVER',       cls: 'green-v',  score: 12, comment: 'suspiciously clean' },
+  { verdict: 'VERY COOKED',    cls: 'red-v',   score: 74, comment: 'hasn\'t left the house since tuesday' },
+  { verdict: 'MEDIUM COOKED',  cls: 'amber-v', score: 53, comment: 'called it "investing in myself"' },
+  { verdict: 'IT IS OVER',     cls: 'red-v',   score: 88, comment: 'deleted instagram then reinstalled 4 times' },
+  { verdict: 'SLIGHTLY COOKED',cls: 'amber-v', score: 31, comment: 'gym 3x but no friends' },
+  { verdict: 'VERY COOKED',    cls: 'red-v',   score: 77, comment: 'in a relationship but barely' },
+  { verdict: 'IT IS OVER',     cls: 'red-v',   score: 95, comment: 'scored 95. said "sounds about right"' },
+  { verdict: 'NOT OVER',       cls: 'green-v',  score: 9,  comment: '6 figures at 24. we hate him' },
+  { verdict: 'MEDIUM COOKED',  cls: 'amber-v', score: 58, comment: 'his 5yr plan is "figure it out"' },
+  { verdict: 'VERY COOKED',    cls: 'red-v',   score: 81, comment: '8h screen time, no comment' },
+  { verdict: 'IT IS OVER',     cls: 'red-v',   score: 97, comment: 'retook 6 times hoping for different result' },
+  { verdict: 'SLIGHTLY COOKED',cls: 'amber-v', score: 28, comment: 'renting alone in a city he hates' },
+  { verdict: 'MEDIUM COOKED',  cls: 'amber-v', score: 49, comment: '"single by choice" she said' },
+  { verdict: 'NOT OVER',       cls: 'green-v',  score: 15, comment: 'lied on at least 3 questions' },
+  { verdict: 'VERY COOKED',    cls: 'red-v',   score: 79, comment: 'sent results to his therapist' },
+  { verdict: 'IT IS OVER',     cls: 'red-v',   score: 93, comment: 'income: "it varies" at age 34' },
+  { verdict: 'SLIGHTLY COOKED',cls: 'amber-v', score: 36, comment: 'functional but barely' },
+  { verdict: 'MEDIUM COOKED',  cls: 'amber-v', score: 61, comment: 'roommates at 29 "temporarily"' },
+  { verdict: 'IT IS OVER',     cls: 'red-v',   score: 100, comment: 'perfect score. a legend.' },
+];
+
+function buildTicker() {
+  const track = document.getElementById('ticker-track');
+  // duplicate for seamless loop
+  const items = [...TICKER_DATA, ...TICKER_DATA];
+  track.innerHTML = items.map((d, i) => {
+    const num = 1000 + Math.floor(Math.random() * 9000);
+    const name = `Anon${num}`;
+    return `<div class="ticker-item">
+      <span class="t-name">${name}</span>
+      <span class="ticker-sep">→</span>
+      <span class="t-verdict ${d.cls}">${d.verdict}</span>
+      <span class="t-score">(${d.score}/100)</span>
+      <span class="ticker-sep">—</span>
+      <span>${d.comment}</span>
+    </div>`;
+  }).join('');
+}
+
+buildTicker();
+</script>
+</body>
+</html>
